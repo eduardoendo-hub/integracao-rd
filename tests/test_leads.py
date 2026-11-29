@@ -102,6 +102,24 @@ def test_formacao_power_bi_campaigns():
     assert empresa["rd_marketing"]["conversion_identifier"] == "oferta-formacao-power-bi-empresa"
 
 
+
+def test_ai_360_campaigns():
+    """AI 360 segue o desenho do Excel e do Power BI: B2C pessoa, B2B empresa."""
+    pessoa = client.get("/api/campaigns/ai-360")
+    empresa = client.get("/api/campaigns/ai-360-empresa")
+    assert pessoa.status_code == 200 and empresa.status_code == 200
+    pessoa, empresa = pessoa.json(), empresa.json()
+    excel = client.get("/api/campaigns/formacao-excel").json()
+    excel_emp = client.get("/api/campaigns/formacao-excel-empresa").json()
+    assert pessoa["oferta"] == empresa["oferta"] == "ai-360"
+    assert (pessoa["funnel_id"], pessoa["deal_stage_id"]) == (excel["funnel_id"], excel["deal_stage_id"])
+    assert (empresa["funnel_id"], empresa["deal_stage_id"]) == (excel_emp["funnel_id"], excel_emp["deal_stage_id"])
+    assert "LP - AI 360" in pessoa["deal_name_tpl"] and "Empresa" in empresa["deal_name_tpl"]
+    assert "oferta:ai-360" in pessoa["tags"]
+    assert "b2b" in empresa["tags"] and "b2b" not in pessoa["tags"]
+    assert pessoa["rd_marketing"]["conversion_identifier"] == "oferta-ai-360"
+    assert empresa["rd_marketing"]["conversion_identifier"] == "oferta-ai-360-empresa"
+
 def test_cors_www_impacta_origin():
     """A página em www.impacta.com.br/ofertas/ chama a integração direto do navegador."""
     r = client.options("/api/leads", headers={

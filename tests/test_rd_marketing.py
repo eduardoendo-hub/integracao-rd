@@ -221,3 +221,15 @@ def test_power_bi_conversoes_proprias(rec):
     p = json.loads(rec.requests[1].content)["payload"]
     assert p["conversion_identifier"] == "oferta-formacao-power-bi-empresa"
     assert p["tags"] == ["oferta-formacao-power-bi", "b2b"]
+
+
+def test_ai_360_conversoes_proprias(rec):
+    """AI 360 tem conversões próprias no RD Marketing (fluxos "[Ofertas] AI 360 – Agradecimento")."""
+    assert _send("ai-360") is True
+    p = json.loads(rec.requests[0].content)["payload"]
+    assert p["conversion_identifier"] == "oferta-ai-360"
+    assert p["tags"] == ["oferta-ai-360"]
+    assert _send("ai-360-empresa") is True
+    p = json.loads(rec.requests[1].content)["payload"]
+    assert p["conversion_identifier"] == "oferta-ai-360-empresa"
+    assert p["tags"] == ["oferta-ai-360", "b2b"]

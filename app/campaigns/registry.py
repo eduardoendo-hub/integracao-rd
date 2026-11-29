@@ -314,6 +314,50 @@ CAMPAIGNS: dict[str, CampaignConfig] = {
             "tags": ["oferta-formacao-power-bi", "b2b"],
         },
     },
+    # AI 360 · assinatura de IA da Impacta com o Olhar Digital (www.impacta.com.br/ofertas/ai-360).
+    # Mesmo desenho do Excel e do Power BI. O interesse escolhido no formulário (só o AI 360
+    # ou combo com Claude Pro, n8n ou Power BI) chega em turma_descricao e vai na descrição do negócio.
+    "ai-360": {
+        "oferta":        "ai-360",
+        # Fonte e Campanha do negócio no RD CRM: ficam mesmo quando o vendedor renomeia.
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b0c87e724abf1001d526ee8",  # Campanha "[TN] Oferta - AI 360"
+        "product_label": "AI 360 · Assinatura de IA",
+        "funnel_id":     "6487550c634ed10022505f19",  # "B2C - Treinamentos"
+        "deal_stage_id": "6487550c634ed10022505f1a",  # "Aguardando atendimento"
+        "deal_name_tpl": "LP - AI 360 [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-AI-360",
+            "lp:ai-360",
+            "oferta:ai-360",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-ai-360",
+            "tags": ["oferta-ai-360"],
+        },
+    },
+    "ai-360-empresa": {
+        "oferta":        "ai-360",
+        # Fonte e Campanha do negócio no RD CRM: ficam mesmo quando o vendedor renomeia.
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b0c87e724abf1001d526ee8",  # Campanha "[TN] Oferta - AI 360"
+        "product_label": "AI 360 · Assinatura de IA (empresa)",
+        "funnel_id":     "6894b0eb767596001722fd1f",  # "B2B - Corporativo"
+        "deal_stage_id": "6894b0eb767596001722fd21",  # "Aguardando Atendimento"
+        "deal_name_tpl": "LP - AI 360 · Empresa [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-AI-360",
+            "lp:ai-360",
+            "oferta:ai-360",
+            "b2b",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-ai-360-empresa",
+            "tags": ["oferta-ai-360", "b2b"],
+        },
+    },
     # Página de IA Corporativa — ia-corporate / impacta.com.br/ia-corporate.
     "corporativo-ia": {
         "product_label": "IA Corporativa",
