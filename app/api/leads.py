@@ -58,6 +58,7 @@ _EXTRA_INTERESSE = (
     ("turma", "Código da turma"),
     ("turno", "Turno"),
     ("mensagem", "Mensagem"),
+    ("perfil_diagnostico", "Diagnóstico de nivelamento"),
 )
 _EXTRA_RASTREIO = (
     ("landing_page", "Página"),
