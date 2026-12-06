@@ -11,6 +11,7 @@ FONTE = "6b099eeb48755b0022513d17"
 CAMP_EXCEL = "6b099eec12453d001d538055"
 CAMP_PBI = "6b099eec65144b001f8904f1"
 CAMP_AI360 = "6b0c87e724abf1001d526ee8"  # "[TN] Oferta - AI 360"
+CAMP_DADOS = "6b15c70f3cafdc001d067716"  # "[TN] Oferta - Formação Analista de Dados com IA"
 
 
 def _gravador(resposta_post):
@@ -78,7 +79,8 @@ def test_sem_put_quando_o_post_ja_gravou():
 def test_ofertas_tem_fonte_e_campanha():
     for slug, camp in (("formacao-excel", CAMP_EXCEL), ("formacao-excel-empresa", CAMP_EXCEL),
                        ("formacao-power-bi", CAMP_PBI), ("formacao-power-bi-empresa", CAMP_PBI),
-                       ("ai-360", CAMP_AI360), ("ai-360-empresa", CAMP_AI360)):
+                       ("ai-360", CAMP_AI360), ("ai-360-empresa", CAMP_AI360),
+                       ("formacao-analista-dados-ia", CAMP_DADOS), ("formacao-analista-dados-ia-empresa", CAMP_DADOS)):
         cfg = get_campaign(slug)
         assert cfg["rd_source_id"] == FONTE
         assert cfg["rd_campaign_id"] == camp

@@ -358,6 +358,50 @@ CAMPAIGNS: dict[str, CampaignConfig] = {
             "tags": ["oferta-ai-360", "b2b"],
         },
     },
+    # Formação Analista de Dados com IA (www.impacta.com.br/ofertas/formacao-analista-dados-ia).
+    # Mesmo desenho do Excel e do Power BI. O diagnóstico de nivelamento da página chega em
+    # extra.perfil_diagnostico (perfil|achou-erro-ia|select-N) e aparece na nota do negócio.
+    "formacao-analista-dados-ia": {
+        "oferta":        "formacao-analista-dados-ia",
+        # Fonte e Campanha do negócio no RD CRM: ficam mesmo quando o vendedor renomeia.
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b15c70f3cafdc001d067716",  # Campanha "[TN] Oferta - Formação Analista de Dados com IA"
+        "product_label": "Formação Analista de Dados com IA",
+        "funnel_id":     "6487550c634ed10022505f19",  # "B2C - Treinamentos"
+        "deal_stage_id": "6487550c634ed10022505f1a",  # "Aguardando atendimento"
+        "deal_name_tpl": "LP - Formação Analista de Dados [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Formacao-Analista-Dados-IA",
+            "lp:formacao-analista-dados-ia",
+            "oferta:formacao-analista-dados-ia",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-formacao-analista-dados-ia",
+            "tags": ["oferta-formacao-analista-dados-ia"],
+        },
+    },
+    "formacao-analista-dados-ia-empresa": {
+        "oferta":        "formacao-analista-dados-ia",
+        # Fonte e Campanha do negócio no RD CRM: ficam mesmo quando o vendedor renomeia.
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b15c70f3cafdc001d067716",  # Campanha "[TN] Oferta - Formação Analista de Dados com IA"
+        "product_label": "Formação Analista de Dados com IA (empresa)",
+        "funnel_id":     "6894b0eb767596001722fd1f",  # "B2B - Corporativo"
+        "deal_stage_id": "6894b0eb767596001722fd21",  # "Aguardando Atendimento"
+        "deal_name_tpl": "LP - Formação Analista de Dados · Empresa [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Formacao-Analista-Dados-IA",
+            "lp:formacao-analista-dados-ia",
+            "oferta:formacao-analista-dados-ia",
+            "b2b",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-formacao-analista-dados-ia-empresa",
+            "tags": ["oferta-formacao-analista-dados-ia", "b2b"],
+        },
+    },
     # Página de IA Corporativa — ia-corporate / impacta.com.br/ia-corporate.
     "corporativo-ia": {
         "product_label": "IA Corporativa",
