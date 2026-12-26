@@ -145,6 +145,34 @@ CAMPAIGNS: dict[str, CampaignConfig] = {
         ],
         "custom_fields": {},
     },
+    # Turma de Dezembro/2026 da Formação Claude Pro (14–18/12). Mesmo funil/etapa.
+    # Turma encerrada; mantida para leads em voo não caírem em 404.
+    "claude-pro-dezembro-2026": {
+        "product_label": "Curso Claude Pro",
+        "funnel_id":     "6487550c634ed10022505f19",  # "B2C - Treinamentos"
+        "deal_stage_id": "6487550c634ed10022505f1a",  # "Aguardando atendimento"
+        "deal_name_tpl": "LP - Curso Claude [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Curso-Claude",
+            "lp:claude-pro",
+            "campanha:dezembro-2026",
+        ],
+        "custom_fields": {},
+    },
+    # Turma de Janeiro/2027 da Formação Claude Pro (11–15/01), turma_id 175460.
+    # A LP já envia este código: sem a entrada, /api/leads responde 404 e o lead se perde.
+    "claude-pro-janeiro-2027": {
+        "product_label": "Curso Claude Pro",
+        "funnel_id":     "6487550c634ed10022505f19",  # "B2C - Treinamentos"
+        "deal_stage_id": "6487550c634ed10022505f1a",  # "Aguardando atendimento"
+        "deal_name_tpl": "LP - Curso Claude [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Curso-Claude",
+            "lp:claude-pro",
+            "campanha:janeiro-2027",
+        ],
+        "custom_fields": {},
+    },
     # Lançamento Junho/2026 do Código Zero (Python, IA e Automação p/ Não Programadores)
     # LEGADO: turma remarcada para 03/08/2026 — a LP agora envia
     # "codigozero-agosto-2026". Entrada mantida por compat com leads em voo.

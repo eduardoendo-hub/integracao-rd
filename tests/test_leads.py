@@ -172,3 +172,9 @@ def test_whatsapp_click_sem_wa_ref_continua_ok(monkeypatch):
     monkeypatch.setattr(iris_webhook, "emit", lambda ev, payload: None)
     r = client.post("/api/leads/whatsapp-click", json={"campaign_slug": "claude-pro-dezembro-2026"})
     assert r.status_code == 200
+
+
+def test_turmas_do_claude_pro_cadastradas():
+    """A LP do Claude troca de código a cada turma: sem o cadastro, o lead se perde em 404."""
+    for slug in ("claude-pro-dezembro-2026", "claude-pro-janeiro-2027"):
+        assert client.get(f"/api/campaigns/{slug}").status_code == 200
