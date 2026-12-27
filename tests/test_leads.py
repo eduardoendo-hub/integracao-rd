@@ -178,3 +178,28 @@ def test_turmas_do_claude_pro_cadastradas():
     """A LP do Claude troca de código a cada turma: sem o cadastro, o lead se perde em 404."""
     for slug in ("claude-pro-dezembro-2026", "claude-pro-janeiro-2027"):
         assert client.get(f"/api/campaigns/{slug}").status_code == 200
+
+
+def test_formacao_claude_pro_campaigns():
+    """Claude Pro com código fixo por oferta: B2C pessoa, B2B empresa. Os códigos por turma continuam."""
+    pessoa = client.get("/api/campaigns/formacao-claude-pro")
+    empresa = client.get("/api/campaigns/formacao-claude-pro-empresa")
+    assert pessoa.status_code == 200 and empresa.status_code == 200
+    pessoa, empresa = pessoa.json(), empresa.json()
+    excel = client.get("/api/campaigns/formacao-excel").json()
+    excel_emp = client.get("/api/campaigns/formacao-excel-empresa").json()
+    assert pessoa["oferta"] == empresa["oferta"] == "formacao-claude-pro"
+    assert (pessoa["funnel_id"], pessoa["deal_stage_id"]) == (excel["funnel_id"], excel["deal_stage_id"])
+    assert (empresa["funnel_id"], empresa["deal_stage_id"]) == (excel_emp["funnel_id"], excel_emp["deal_stage_id"])
+    assert "b2b" in empresa["tags"] and "b2b" not in pessoa["tags"]
+    assert pessoa["rd_marketing"]["conversion_identifier"] == "oferta-formacao-claude-pro"
+    assert empresa["rd_marketing"]["conversion_identifier"] == "oferta-formacao-claude-pro-empresa"
+    assert pessoa["rd_campaign_id"] == empresa["rd_campaign_id"] == "6b312243d2f655001d24fec2"
+    assert client.get("/api/campaigns/claude-pro-janeiro-2027").status_code == 200
+
+
+def test_sem_rotas_de_debug():
+    """A API só expõe saúde, leads e pixel."""
+    assert client.get("/api/debug/deals/000000000000000000000000").status_code == 404
+    assert client.get("/api/debug/contacts/000000000000000000000000").status_code == 404
+    assert not [r.path for r in client.app.routes if "debug" in getattr(r, "path", "")]

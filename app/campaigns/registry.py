@@ -430,6 +430,48 @@ CAMPAIGNS: dict[str, CampaignConfig] = {
             "tags": ["oferta-formacao-analista-dados-ia", "b2b"],
         },
     },
+    # Formação Claude Pro com Agentes de IA (claude.impacta.com.br). Códigos fixos: não mudam a
+    # cada turma, como os claude-pro-<mês>, que ficam para a página anterior e leads em voo.
+    # A tarefa escolhida na página chega em extra.perfil_diagnostico e aparece na nota do negócio.
+    "formacao-claude-pro": {
+        "oferta":        "formacao-claude-pro",
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b312243d2f655001d24fec2",  # Campanha "[TN] Oferta - Formação Claude Pro"
+        "product_label": "Formação Claude Pro",
+        "funnel_id":     "6487550c634ed10022505f19",  # "B2C - Treinamentos"
+        "deal_stage_id": "6487550c634ed10022505f1a",  # "Aguardando atendimento"
+        "deal_name_tpl": "LP - Formação Claude Pro [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Formacao-Claude-Pro",
+            "lp:formacao-claude-pro",
+            "oferta:formacao-claude-pro",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-formacao-claude-pro",
+            "tags": ["oferta-formacao-claude-pro"],
+        },
+    },
+    "formacao-claude-pro-empresa": {
+        "oferta":        "formacao-claude-pro",
+        "rd_source_id":   "6b099eeb48755b0022513d17",  # Fonte "Página de oferta (Tech Now)"
+        "rd_campaign_id": "6b312243d2f655001d24fec2",  # Campanha "[TN] Oferta - Formação Claude Pro"
+        "product_label": "Formação Claude Pro (empresa)",
+        "funnel_id":     "6894b0eb767596001722fd1f",  # "B2B - Corporativo"
+        "deal_stage_id": "6894b0eb767596001722fd21",  # "Aguardando Atendimento"
+        "deal_name_tpl": "LP - Formação Claude Pro · Empresa [{channel_label}] — {name}",
+        "tags":          [
+            "origem:LP-Formacao-Claude-Pro",
+            "lp:formacao-claude-pro",
+            "oferta:formacao-claude-pro",
+            "b2b",
+        ],
+        "custom_fields": {},
+        "rd_marketing": {
+            "conversion_identifier": "oferta-formacao-claude-pro-empresa",
+            "tags": ["oferta-formacao-claude-pro", "b2b"],
+        },
+    },
     # Página de IA Corporativa — ia-corporate / impacta.com.br/ia-corporate.
     "corporativo-ia": {
         "product_label": "IA Corporativa",
