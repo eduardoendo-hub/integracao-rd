@@ -155,7 +155,7 @@ async def find_contact_by_email(
             return None
         return _pick_by_email(_extract_contacts(r.json()), email, _normalize_phone(phone) if phone else None)
     except Exception as e:
-        logger.warning(f"[RD CRM] find_contact_by_email falhou email={email}: {e}")
+        logger.warning(f"[RD CRM] find_contact_by_email falhou: {type(e).__name__}")
     return None
 
 
@@ -181,7 +181,7 @@ async def create_contact(
     try:
         r = await client.post(f"{_BASE}/contacts", params=_params(), json=payload)
         if r.status_code in (200, 201):
-            logger.info(f"[RD CRM] Contato criado: name='{safe_name}' email='{email}' phone='{phone}'")
+            logger.info("[RD CRM] Contato criado")
             return r.json()
         logger.warning(f"[RD CRM] POST /contacts retornou {r.status_code}: {r.text[:300]}")
         return None
@@ -418,18 +418,6 @@ async def delete_deal(deal_id: str) -> bool:
         except Exception as e:
             logger.error(f"[RD CRM] Erro ao remover deal {deal_id}: {e}")
         return False
-
-
-async def get_deal(client: httpx.AsyncClient, deal_id: str) -> Optional[dict]:
-    """GET /deals/{id} — usado por rota de debug."""
-    try:
-        r = await client.get(f"{_BASE}/deals/{deal_id}", params=_params())
-        if r.status_code == 200:
-            return r.json()
-        logger.warning(f"[RD CRM] GET /deals/{deal_id} retornou {r.status_code}")
-    except Exception as e:
-        logger.warning(f"[RD CRM] Erro ao buscar deal {deal_id}: {e}")
-    return None
 
 
 async def create_deal_note(
